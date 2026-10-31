@@ -3,70 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shaka Player - Fixed Live Stream</title>
-    
-    <!-- Shaka Player UI Stylesheet -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.3.5/controls.min.css">
-    
+    <title>مشغل الفيديو</title>
     <style>
         body {
-            margin: 0;
-            background: #000;
+            font-family: Arial, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            margin: 0;
+            background-color: #0f172a;
         }
-        .player-box {
-            width: 100%;
-            max-width: 900px;
+        .video-container {
+            width: 90%;
+            max-width: 800px;
+            background: #1e293b;
+            padding: 15px;
             border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        video {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
         }
     </style>
 </head>
 <body>
 
-    <div class="player-box" data-shaka-player-container>
-        <video data-shaka-player id="shaka-video" autoplay muted playsinline style="width:100%; height:100%"></video>
-    </div>
+<div class="video-container">
+    <video controls autoplay name="media">
+        <source src="https://raw.githubusercontent.com/Abd28728282/Mbc3live/main/5bf846f43bd333bbfb7ad17b2e43ecfb.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+    </video>
+</div>
 
-    <!-- Shaka Player UI Library & Mux.js (ضروري جداً لدعم HLS) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.3.5/shaka-player.ui.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mux.js/6.2.0/mux.min.js"></script>
-
-    <script>
-        const streamUrl = 'https://live-hls-web-aja-gcp.thehlive.com/AJA/index.m3u8';
-
-        async function initPlayer() {
-            // تثبيت الـ Polyfills الخاصة بالمتصفح
-            shaka.polyfill.installAll();
-
-            if (!shaka.Player.isBrowserSupported()) {
-                console.error('المتصفح لا يدعم Shaka Player!');
-                return;
-            }
-
-            const video = document.getElementById('shaka-video');
-            const player = new shaka.Player(video);
-
-            // الاستماع لأي أخطاء تقنية وإظهارها في الكونسول لتتبعها
-            player.addEventListener('error', (event) => {
-                console.error('خطأ في المشغل:', event.detail);
-            });
-
-            try {
-                // تحميل رابط البث المباشر
-                await player.load(streamUrl);
-                console.log('تم تحميل البث بنجاح!');
-                video.play();
-            } catch (e) {
-                console.error('فشل تحميل البث المباشر:', e);
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', initPlayer);
-    </script>
 </body>
 </html>
