@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit My PDF لينكس</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1b1f2a;--muted:#5d6577;--accent:#2f6df6;--border:#e3e6ee}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c25;--text:#eef1f7;--muted:#9aa3b5;--accent:#5b8cff;--border:#262c3a}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.card{width:100%;max-width:460px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;text-align:center}
+img{width:96px;height:96px;border-radius:20px}
+h1{margin:14px 0 6px;font-size:26px}
+p{color:var(--muted);line-height:1.8;margin:6px 0}
+.btn{display:block;margin:22px 0 10px;padding:15px;border-radius:14px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.meta{font-size:13px}
+pre{direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;overflow-x:auto;font-size:13px;margin:14px 0 0}
+</style>
+</head>
+<body>
+<main class="card">
+<img src="icon.png" alt="Edit My PDF">
+<h1>Edit My PDF</h1>
+<p>محرر PDF يعمل بدون إنترنت. يعدّل النص الموجود داخل الملف ويدعم الرسم والأشكال والتواقيع.</p>
+<a class="btn" href="editmypdf-lite_1.0.1_all.deb" download>تحميل النسخة الخفيفة (‎.deb ‎26 ميغابايت)</a>
+<p class="meta">تحتاج python3 ومتصفح (Chromium أو Chrome أو Brave أو Edge أو Firefox)</p>
+<pre>sudo apt install ./editmypdf-lite_1.0.1_all.deb</pre>
+<a class="btn" style="background:transparent;color:var(--accent);border:1px solid var(--accent)" href="editmypdf_1.0.0_amd64.deb" download>النسخة الكاملة x64 (‎98 ميغابايت، بدون متصفح)</a>
+<pre>sudo apt install ./editmypdf_1.0.0_amd64.deb</pre>
+</main>
+</body>
+</html>
